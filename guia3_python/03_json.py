@@ -22,4 +22,4 @@ def buscar_sensor(id_sensor: str) -> tuple[Response, int]:
     return jsonify({"error": "Sensor no encontrado"}), 404
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host='127.0.0.1', port=5000)
