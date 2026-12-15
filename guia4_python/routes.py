@@ -1,7 +1,8 @@
 from flask import Blueprint, request, jsonify, Response
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
-from models import db, Usuario, Producto
+from models import Usuario, Producto
+from servicios import guardar
 import json
 
 api_bp = Blueprint('api', __name__)
@@ -19,11 +20,9 @@ def registrar_usuario() -> tuple[Response, int]:
             password_hash=clave_segura,
             rol=payload.get('rol', 'Operario')
         )
-        db.session.add(nuevo_user)
-        db.session.commit()
+        guardar(nuevo_user)
         return jsonify({"mensaje": "Éxito", "data": nuevo_user.serializar()}), 201
     except Exception as e:
-        db.session.rollback()
         return jsonify({"error": "Fallo de integridad", "detalle": str(e)}), 400
 
 
@@ -69,6 +68,5 @@ def crear_producto() -> tuple[Response, int]:
 
     payload = request.get_json()
     nuevo_producto = Producto(nombre=payload['nombre'], precio=payload['precio'])
-    db.session.add(nuevo_producto)
-    db.session.commit()
+    guardar(nuevo_producto)
     return jsonify({"mensaje": "Producto creado", "data": nuevo_producto.serializar()}), 201

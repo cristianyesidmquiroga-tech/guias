@@ -15,7 +15,7 @@ app = Flask(__name__)
 # 3. Configuración
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URI', 'sqlite:///default_db.sqlite')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'clave-insegura')
+app.config['JWT_SECRET_KEY'] = os.environ['JWT_SECRET_KEY']
 
 # 4. Acoplamiento de ORM y seguridad
 db.init_app(app)
