@@ -12,7 +12,7 @@ Ejercicios de las guías de Python de la formación del SENA (ADSO). Cada guía 
 ## Comandos
 
 - No hay pruebas automáticas; se prueba a mano corriendo cada ejercicio: `python guia1_python/01_hola_memoria.py`.
-- Guía 3: `pip install flask flask-cors python-dotenv` y `python guia3_python/01_server.py` (puerto 5000).
+- Guía 3: `pip install flask flask-cors python-dotenv` y `python guia3_python/01_server.py` (puerto 5000, en 127.0.0.1). Los ejercicios 05 a 07 leen `.env`: copiar `guia3_python/.env.example` (o el de `evidencia/`) como `.env`.
 - Guía 4: `pip install flask flask-sqlalchemy flask-migrate flask-jwt-extended python-dotenv`, luego `cd guia4_python`, `flask --app app db upgrade` y `python app.py`.
 - Entregar: `node ~/repos/herramientas/skills/git/entregar.js "tipo: descripción"`.
 
